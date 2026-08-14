@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Санья 2026 — гид по поездке</title>
+<meta name="description" content="Личный офлайн-гид по поездке в Санью, Хайнань, 15–21 августа 2026.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Ранняя установка темы, чтобы не мигало светлым при загрузке. Обычный скрипт, без сети. */
+(function () {
+  var t = null;
+  try { t = window.localStorage.getItem('sanya-theme'); } catch (e) { t = null; }
+  if (t !== 'dark' && t !== 'light') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#prep">К содержанию</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#hero">
+      <span class="nav__brand-mark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c-.2-5.6.6-9.4 2.2-11.4"/><path d="M14.2 9.6C11.6 7.4 8.4 7.2 5 9"/><path d="M14.2 9.6c3.2-.4 5.6 1.2 7 4"/><path d="M14.2 9.6c-.4-3.4 1-5.9 4-7.4"/></svg></span>
+      <span class="nav__brand-text">Санья&nbsp;2026</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Разделы">
+      <a href="#prep">Подготовка</a>
+      <a href="#top-places">Топ мест</a>
+      <a href="#route">Маршрут</a>
+      <a href="#map">Карта</a>
+      <a href="#places">Места</a>
+      <a href="#yanoda">Янода</a>
+      <a href="#food">Еда</a>
+      <a href="#shopping">Шопинг</a>
+      <a href="#dangers">Опасности</a>
+      <a href="#budget">Бюджет</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
+      <span class="theme-toggle__icon" id="themeIcon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4 8.4 8.4 0 1 0 20 14.4Z"/></svg></span>
+      <span class="theme-toggle__label">Тема</span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__content">
+    <p class="hero__eyebrow"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10.2c0 5.6-8 11.6-8 11.6s-8-6-8-11.6a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10.2" r="3"/></svg>Хайнань · Китай</p>
+    <h1 class="hero__title">Санья</h1>
+    <p class="hero__dates">15–21 августа 2026</p>
+    <p class="hero__sub">Личный офлайн-гид: подготовка, маршрут по дням, карта, еда, шопинг и чего опасаться.</p>
+
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div class="countdown__cell"><span class="countdown__num" id="cdDays">—</span><span class="countdown__lbl">дней</span></div>
+      <div class="countdown__cell"><span class="countdown__num" id="cdHours">—</span><span class="countdown__lbl">часов</span></div>
+      <div class="countdown__cell"><span class="countdown__num" id="cdMinutes">—</span><span class="countdown__lbl">минут</span></div>
+      <div class="countdown__cell"><span class="countdown__num" id="cdSeconds">—</span><span class="countdown__lbl">секунд</span></div>
+    </div>
+    <p class="countdown__note" id="countdownNote">до «быть в аэропорту» — 15 августа, 16:30 · вылет 18:55 из Астаны</p>
+    <a class="btn btn--hero" href="#prep">Начать сборы<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h14"/><path d="m12.8 6.2 5.8 5.8-5.8 5.8"/></svg></a>
+  </div>
+</section>
+
+<!-- ================= О ПОЕЗДКЕ ================= -->
+<section class="section section--intro" id="about">
+  <div class="wrap">
+    <div class="intro">
+      <div class="intro__text">
+        <h2 class="h2">О поездке</h2>
+        <p>База — <strong>Yuhai Hot Spring Resort</strong> в бухте Санья-Бэй: примерно 7&nbsp;км от аэропорта Феникс и 840&nbsp;м до пляжа. Главный транспорт — автобус №25, который идёт через всю Санья-Бэй в Дадунхай, и такси.</p>
+        <p>Август — самый дождливый месяц: ливни короткие и сильные, потом снова солнце. Вероятность того, что на этой неделе к острову подойдёт тайфун, — примерно <strong>12–15%</strong>; в этом случае пляжи закрывают принудительно, хотя Санья-Бэй обычно остаётся открытой дольше остальных.</p>
+        <p class="intro__warn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.4v4.2"/><path d="M12 17.2h.01"/></svg><span>Сгореть можно и в пасмурный день — крем, длинный рукав и панама не обсуждаются.</span></p>
+      </div>
+      <div class="intro__gallery">
+        <figure class="fig">
+          <img src="assets/img/yalong-bay.jpg" alt="Пляж на Хайнане, бирюзовая вода и прибой" loading="lazy">
+          <figcaption>Пляж на Хайнане · Wikimedia Commons</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="assets/img/tropical-rain.jpg" alt="Пальмы под тропическим ливнем" loading="lazy">
+          <figcaption>Августовский ливень · Wikimedia Commons</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ПОДГОТОВКА ================= -->
+<section class="section" id="prep">
+  <div class="wrap">
+    <h2 class="h2"><span class="h2__num">01</span> Подготовка</h2>
+    <p class="lead">Чек-лист сохраняется в браузере — можно отмечать по мере сборов и закрывать страницу.</p>
+
+    <div class="checklist-head">
+      <div class="progress">
+        <div class="progress__bar"><div class="progress__fill" id="progressFill"></div></div>
+        <p class="progress__text" id="progressText"></p>
+      </div>
+      <button class="btn btn--ghost" id="checklistReset" type="button">Сбросить</button>
+    </div>
+
+    <div class="checklist" id="checklist"></div>
+  </div>
+</section>
+
+<!-- ================= ТОП МЕСТ ================= -->
+<section class="section" id="top-places">
+  <div class="wrap">
+    <h2 class="h2"><span class="h2__num">02</span> Топ мест</h2>
+    <p class="lead" id="topLead"></p>
+
+    <div class="top-tiers" id="topTiers"></div>
+
+    <h3 class="h3">Почему план такой</h3>
+    <div class="callout top-logic" id="topLogicBody"></div>
+  </div>
+</section>
+
+<!-- ================= МАРШРУТ ================= -->
+<section class="section section--alt" id="route">
+  <div class="wrap">
+    <h2 class="h2"><span class="h2__num">03</span> Маршрут по дням</h2>
+    <p class="lead">Выбери день — его точки подсветятся на карте ниже. Повторный клик снимает выбор.</p>
+
+    <div class="daytabs-scroll">
+      <div class="daytabs" id="dayTabs" role="tablist" aria-label="Дни поездки"></div>
+    </div>
+    <div class="daypanel" id="dayPanel"></div>
+  </div>
+</section>
+
+<!-- ================= КАРТА ================= -->
+<section class="section" id="map">
+  <div class="wrap">
+    <h2 class="h2"><span class="h2__num">04</span> Карта</h2>
+    <p class="lead">23 точки с координатами. Карта подгружается из интернета — без сети ниже автоматически появится текстовый список.</p>
+
+    <div class="map-toolbar">
+      <button class="btn" id="mapShowAll" type="button">Показать всё</button>
+      <span class="map-toolbar__status" id="mapStatus"></span>
+    </div>
+
+    <div class="map-wrap" id="mapWrap">
+      <div id="leafletMap" class="map"></div>
+      <div class="legend" id="mapLegend">
+        <p class="legend__title">Легенда</p>
+        <ul class="legend__list">
+          <li class="legend__item"><span class="legend__ico" style="color:#d0a02c"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2.9 2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.2l-5.6 2.9 1.1-6.2-4.6-4.4 6.3-.9L12 2.9Z"/></svg></span><span class="legend__lbl">Отель — база поездки</span></li>
+          <li class="legend__item"><span class="legend__ico" style="color:#3d92c9"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7.2c1.7 0 1.7 1.6 3.3 1.6S7 7.2 8.7 7.2s1.6 1.6 3.3 1.6 1.7-1.6 3.3-1.6 1.7 1.6 3.4 1.6S20.3 7.2 22 7.2"/><path d="M2 12.4c1.7 0 1.7 1.6 3.3 1.6s1.7-1.6 3.4-1.6 1.6 1.6 3.3 1.6 1.7-1.6 3.3-1.6 1.7 1.6 3.4 1.6 1.6-1.6 3.3-1.6"/><path d="M2 17.6c1.7 0 1.7 1.6 3.3 1.6s1.7-1.6 3.4-1.6 1.6 1.6 3.3 1.6 1.7-1.6 3.3-1.6 1.7 1.6 3.4 1.6 1.6-1.6 3.3-1.6"/></svg></span><span class="legend__lbl">Пляж</span></li>
+          <li class="legend__item"><span class="legend__ico" style="color:#35a08f"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M12 3 3.6 8.4h16.8L12 3Z"/><path d="M5 11.2v7.4M9.7 11.2v7.4M14.3 11.2v7.4M19 11.2v7.4"/><path d="M3.6 18.6h16.8"/></svg></span><span class="legend__lbl">Достопримечательность</span></li>
+          <li class="legend__item"><span class="legend__ico" style="color:#9273cf"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.6 7.4h12.8l.9 12.1a1.6 1.6 0 0 1-1.6 1.7H6.3a1.6 1.6 0 0 1-1.6-1.7L5.6 7.4Z"/><path d="M9 10.4V6.6a3 3 0 0 1 6 0v3.8"/></svg></span><span class="legend__lbl">Шопинг</span></li>
+          <li class="legend__item"><span class="legend__ico" style="color:#7c8a9c"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.8 19.2 16 11l3.5-3.5a2.1 2.1 0 0 0-3-3L13 8 4.8 6.2a.5.5 0 0 0-.5.8L8 11l-2 2H4l-1 1 3 1.5L7.5 19l1-1v-2l2-2 3.9 3.7a.5.5 0 0 0 .8-.5Z"/></svg></span><span class="legend__lbl">Транспорт</span></li>
+          <li class="legend__item"><span class="legend__ico" style="color:#dd7f45"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.8 11.2h18.4a9.2 9.2 0 0 1-9.2 9.2 9.2 9.2 0 0 1-9.2-9.2Z"/><path d="M7.8 7.6c0-1 .8-1.4.8-2.4s-.8-1.4-.8-2.4"/><path d="M12 7.6c0-1 .8-1.4.8-2.4S12 3.8 12 2.8"/><path d="M16.2 7.6c0-1 .8-1.4.8-2.4s-.8-1.4-.8-2.4"/></svg></span><span class="legend__lbl">Еда</span></li>
+          <li class="legend__item legend__item--approx"><span class="legend__ico"><span class="legend__dot--approx"></span></span><span class="legend__lbl">Пунктир — координаты приблизительные</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="map-fallback" id="mapFallback" hidden>
+      <p class="map-fallback__msg"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 3 18 18"/><path d="M8.9 16.9a4.6 4.6 0 0 1 6.2 0"/><path d="M5.2 13.2a9.6 9.6 0 0 1 3.4-2.2"/><path d="M18.8 13.2a9.6 9.6 0 0 0-4.2-2.5"/><path d="M2 9.4a14.6 14.6 0 0 1 4.2-2.6"/><path d="M22 9.4a14.6 14.6 0 0 0-8.6-3.7"/><path d="M12 20h.01"/></svg><span>Карта требует интернета — офлайн доступен список точек ниже</span></p>
+      <ul class="map-fallback__list" id="mapFallbackList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= МЕСТА ================= -->
+<section class="section section--alt" id="places">
+  <div class="wrap">
+    <h2 class="h2"><span class="h2__num">05</span> Места</h2>
+    <p class="lead">Фильтр по категории и поиск по названию и описанию работают вместе.</p>
+
+    <div class="filters">
+      <div class="filters__row" id="categoryFilters"></div>
+      <div class="filters__search">
+        <span class="filters__search-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.2 20.2-4.1-4.1"/></svg></span>
+        <input type="search" id="placeSearch" class="input" placeholder="Поиск: пляж, закат, аутлет…" aria-label="Поиск по местам" autocomplete="off">
+      </div>
+    </div>
+    <p class="filters__count" id="placesCount"></p>
+
+    <div class="cards" id="placeCards"></div>
+    <p class="empty" id="placesEmpty" hidden></p>
+  </div>
+</section>
+
+<!-- ================= ЯНОДА ================= -->
+<section class="section" id="yanoda">
+  <div class="wrap">
+    <h2 class="h2"><span class="h2__num">06</span> Янода</h2>
+    <p class="lead" id="yanodaLead"></p>
+    <p class="yn-photonote" id="yanodaPhotoNote"></p>
+
+    <nav class="yn-chipnav" id="yanodaChipNav" aria-label="Разделы Яноды"></nav>
+
+    <div class="yn-sections" id="yanodaSections"></div>
+
+    <div class="yn-sources" id="yanodaSources"></div>
+  </div>
+</section>
+
+<!-- ================= ЕДА ================= -->
+<section class="section" id="food">
+  <div class="wrap">
+    <h2 class="h2"><span class="h2__num">07</span> Еда</h2>
+
+    <div class="split">
+      <div class="split__text">
+        <h3 class="h3">Правила</h3>
+        <ul class="list">
+          <li>Блюдо в приличном кафе — <strong>40–60 юаней</strong>, салат — <strong>30–40</strong>. Чем дальше от моря, тем дешевле.</li>
+          <li>Морепродукты: цена на ценнике — за 0,5 кг <em>сырого</em> веса, плюс наценка за приготовление. <strong>Спрашивай итоговую цену ДО заказа.</strong></li>
+          <li>Заказывай по-китайски: блюд на одно больше, чем едоков — всё ставится в центр стола и делится.</li>
+          <li>Оценивай заведение по тому, сколько местных внутри едят.</li>
+        </ul>
+      </div>
+      <figure class="fig">
+        <img src="assets/img/chinese-food.jpg" alt="Жареные гёдза" loading="lazy">
+        <figcaption>Жареные гёдза · Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="h3">Топ-3, что попробовать</h3>
+    <div class="cards cards--three">
+      <article class="card">
+        <div class="card__media"><img src="assets/img/chinese-food.jpg" alt="Жареные гёдза" loading="lazy"></div>
+        <div class="card__body">
+          <h4 class="card__title">Жареные гёдза</h4>
+          <p class="card__text">Первое, что стоит взять. Дёшево, сытно и почти всегда съедобно даже в самом простом заведении.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__media"><img src="assets/img/seafood-cn.jpg" alt="Морепродукты на гриле" loading="lazy"></div>
+        <div class="card__body">
+          <h4 class="card__title">Шашлычки и морепродукты на гриле</h4>
+          <p class="card__text">Берётся на любом углу. По морепродуктам действует то же правило: уточняй итоговую цену до того, как всё отправится на гриль.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__media"><img src="assets/img/malatang.jpg" alt="Малатан" loading="lazy"></div>
+        <div class="card__body">
+          <h4 class="card__title">Малатан</h4>
+          <p class="card__text">Сам набираешь ингредиенты в миску, их взвешивают и варят. Соус делаешь себе сам — арахисовая паста плюс соевый соус. С остротой лучше не геройствовать.</p>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="h3">Куда сходить</h3>
+    <div class="panelgrid">
+      <div class="panel">
+        <h4 class="panel__title">Casa Dolphin</h4>
+        <p>Испанская кухня, по вечерам живая музыка. Вино — от 120 юаней за бутылку, коктейли 30–50. Самое дорогое блюдо — стейк томагавк, 269 юаней. Одеться прилично и не в майку: кондиционер работает сильно. Рядом с ТЦ Joy City — хорошо ложится на вечер «закат на Санья-Бэй → ужин».</p>
+      </div>
+      <div class="panel">
+        <h4 class="panel__title">Casa Mia</h4>
+        <p>Рядом с отелем Mangrove Tree. Логичный вариант, если день уходит на шопинг в аутлете.</p>
+      </div>
+    </div>
+
+    <div class="callout callout--warn">
+      <h4 class="callout__title">Осторожно с едой</h4>
+      <ul class="list">
+        <li>Не наедаться сразу незнакомой острой и жирной едой — организм отвечает быстро.</li>
+        <li>В сомнительных местах пиво выручает.</li>
+        <li>Фрукты у пляжных торговцев не брать: их вымачивают в глюкозном сиропе, чтобы выглядели свежими. Дешевле и безопаснее купить в магазине.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ШОПИНГ ================= -->
+<section class="section section--alt" id="shopping">
+  <div class="wrap">
+    <h2 class="h2"><span class="h2__num">08</span> Шопинг</h2>
+
+    <div class="callout">
+      <p><strong>Сразу к ожиданиям:</strong> рынков дешёвой электроники в Санье нет — это Гуанчжоу и Шэньчжэнь. Санья — курорт, здесь только розница.</p>
+    </div>
+
+    <div class="split">
+      <div class="split__text">
+        <h3 class="h3">Лучшие места</h3>
+        <ul class="list">
+          <li><strong>Аутлет Mangrove Tree</strong> — главная рекомендация. Nike, Adidas, Puma, Fila, Skechers, Li-Ning с реальными скидками, акции формата «вторая вещь −55%», единственный H&amp;M в городе. На территории KFC, магазин LoveSon (аналог 7-Eleven) и аквапарк — можно занять полдня.</li>
+          <li><strong>ТЦ Joy City</strong> — Uniqlo, Nike, Adidas. Совмещать с аутлетом в один день: сначала кроссовки в аутлете, потом такси 10–15 минут сюда.</li>
+          <li><strong>Дьюти-фри Хайтан-Бэй</strong> — семь этажей, отдельно хвалят шведский стол: можно съездить только ради него. Товар выдают в аэропорту при вылете, а не на руки.</li>
+          <li><strong>ТЦ Sanya One</strong> — с видом на море, хорош на закате.</li>
+          <li><strong>Blue Ocean / Ligi</strong> — на верхнем этаже китайские рестораны, рядом с домами-деревьями и парком 1000 ступеней.</li>
+        </ul>
+      </div>
+      <figure class="fig">
+        <img src="assets/img/shopping-cn.jpg" alt="Интерьер торгового центра" loading="lazy">
+        <figcaption>Торговый центр · Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+
+    <div class="panelgrid">
+      <div class="panel">
+        <h4 class="panel__title">Местные магазины</h4>
+        <ul class="list">
+          <li>Вода — 2–3 юаня, цена почти одинаковая везде.</li>
+          <li>Дискаунтеры: «Market» (оранжевая вывеска) и «Супермен».</li>
+          <li>Gourmet — европейская гастрономия рядом с баром «Дельфин».</li>
+          <li>Winchester Whisky — если нужен нормальный алкоголь.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4 class="panel__title">Алкоголь и одежда</h4>
+        <ul class="list">
+          <li>Китайскую водку дешевле 50 юаней за 0,5 л не брать.</li>
+          <li>В маленьких лавках попадается палёный алкоголь и сигареты — покупать в больших супермаркетах.</li>
+          <li>Одежда: не брать ни самую дешёвую синтетику, ни переплачивать. Из китайских брендов советуют Cartelo и 361°.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="split split--reverse">
+      <div class="split__text">
+        <h3 class="h3">Что везти домой</h3>
+        <ul class="list">
+          <li>Чай.</li>
+          <li>Косметика на кокосе и алоэ.</li>
+          <li>Специи — красный перец совсем дёшево.</li>
+          <li>Жемчуг: на рынке дёшево, но сорт смешанный; в сертифицированном магазине дороже и надёжнее.</li>
+          <li>Лечебные пластыри, акулий жир, продукты из змеи — только в специализированных магазинах и обязательно с чеком.</li>
+          <li>Электроника Xiaomi.</li>
+        </ul>
+      </div>
+      <figure class="fig">
+        <img src="assets/img/pearls.jpg" alt="Жемчужный браслет" loading="lazy">
+        <figcaption>Жемчуг · Wikimedia Commons</figcaption>
+      </figure>
+    </div>
+
+    <div class="callout callout--warn">
+      <h4 class="callout__title">Перед кассой</h4>
+      <ul class="list">
+        <li>Следи за весом багажа.</li>
+        <li>Не бери 10 одинаковых банок — на таможне это могут посчитать коммерческой партией.</li>
+        <li>В торговых центрах ищи стойки tax-free и регистрируйся <strong>до</strong> покупки, а не после.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ОПАСНОСТИ ================= -->
+<section class="section" id="dangers">
+  <div class="wrap">
+    <h2 class="h2"><span class="h2__num">09</span> Чего опасаться</h2>
+    <p class="lead">Пять сценариев, которые повторяются из раза в раз.</p>
+
+    <div class="dangers" id="dangerCards"></div>
+
+    <h3 class="h3 h3--danger">Чего нельзя делать</h3>
+    <ol class="rules" id="rulesList"></ol>
+  </div>
+</section>
+
+<!-- ================= БЮДЖЕТ ================= -->
+<section class="section section--alt" id="budget">
+  <div class="wrap">
+    <h2 class="h2"><span class="h2__num">10</span> Бюджет</h2>
+    <div class="callout callout--warn">
+      <p><strong>Ориентиры, НЕ фиксированные цены.</strong> Всё в юанях и всё меняется от места к месту и от сезона.</p>
+    </div>
+
+    <div class="btotal" id="budgetTotal"></div>
+
+    <h3 class="budget__subhead">Отдельные позиции</h3>
+    <div class="table-scroll">
+      <table class="table" id="budgetTable">
+        <thead>
+          <tr><th scope="col">Позиция</th><th scope="col">Цена</th><th scope="col">≈ тенге</th><th scope="col">На двоих</th><th scope="col">Примечание</th></tr>
+        </thead>
+        <tbody id="budgetBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ИСТОЧНИКИ ИЗОБРАЖЕНИЙ ================= -->
+<section class="section section--credits" id="credits">
+  <div class="wrap">
+    <h2 class="h2">Источники изображений</h2>
+    <p class="lead">Все фотографии — с Wikimedia Commons, лицензии CC BY / CC BY-SA / CC0 / общественное достояние.</p>
+    <ul class="credits" id="creditsList"></ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Личный офлайн-гид по поездке в Санью, 15–21 августа 2026. Работает без интернета — кроме карты.</p>
+    <p class="footer__src">Содержание — по материалам канала «Миша из Китая».</p>
+  </div>
+</footer>
+
+<!-- ====== Мобильная нижняя навигация (скрыта от 768px) ====== -->
+<nav class="tabbar" id="tabbar" aria-label="Быстрая навигация">
+  <a class="tabbar__item" href="#prep"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 3.2h5a1 1 0 0 1 1 1v1.4h-7V4.2a1 1 0 0 1 1-1Z"/><path d="M15.5 5.4h2.1a2 2 0 0 1 2 2v11.4a2 2 0 0 1-2 2H6.4a2 2 0 0 1-2-2V7.4a2 2 0 0 1 2-2h2.1"/><path d="m9.2 13.4 2 2 3.8-4"/></svg><span>Сборы</span></a>
+  <a class="tabbar__item" href="#route"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6.2" cy="18.8" r="2.8"/><circle cx="17.8" cy="5.2" r="2.8"/><path d="M9 18.8h6.9a3.4 3.4 0 0 0 0-6.8H8.1a3.4 3.4 0 0 1 0-6.8H15"/></svg><span>Маршрут</span></a>
+  <a class="tabbar__item" href="#map"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3.4 6v14L9 18l6 2 5.6-2V4L15 6 9 4Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg><span>Карта</span></a>
+  <a class="tabbar__item" href="#places"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z"/></svg><span>Места</span></a>
+  <a class="tabbar__item" href="#budget"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 6.4a2.6 2.6 0 0 1 2.6-2.6h11.2a1.4 1.4 0 0 1 1.4 1.4v2.4"/><path d="M3.6 6.4v11.4a2.6 2.6 0 0 0 2.6 2.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-2.6"/><path d="M21 9.4h-4.2a3.1 3.1 0 0 0 0 6.2H21V9.4Z"/></svg><span>Бюджет</span></a>
+</nav>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
