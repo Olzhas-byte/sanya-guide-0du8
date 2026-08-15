@@ -335,6 +335,22 @@ strong, b { font-weight: 700; }
 .theme-toggle__icon .ico { width: 18px; height: 18px; }
 .theme-toggle__label { display: none; }
 
+/* Ссылка «К гиду» на странице yanoda.html — в отличие от .nav__links,
+   видна на всех разрешениях, а не только от 768px. */
+.nav__back {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .38rem .75rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  color: var(--muted); text-decoration: none;
+  font-size: .8rem; font-weight: 600;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.nav__back:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: var(--accent-weak); }
+.nav__back:active { transform: scale(.96); }
+.nav__back .ico { width: 16px; height: 16px; }
+
 /* ------------------------------------------------------------
    7. Нижний таб-бар (только мобильный)
    ------------------------------------------------------------ */

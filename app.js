@@ -1,7 +1,8 @@
 /* app.js — вся интерактивность гида.
    Классический скрипт: без ES-модулей и без каких-либо сетевых запросов.
    Зависит от глобальных переменных из data.js:
-   CATEGORIES, TRIP_START, PLACES, ITINERARY, CHECKLIST, BUDGET, DANGERS, RULES, IMAGE_CREDITS, YANODA */
+   CATEGORIES, TRIP_START, PLACES, ITINERARY, CHECKLIST, BUDGET, DANGERS, RULES, IMAGE_CREDITS
+   (YANODA рендерится отдельным скриптом yanoda.js на странице yanoda.html). */
 
 (function () {
   'use strict';
@@ -904,138 +905,7 @@
   }
 
   /* ------------------------------------------------------------------
-     10. Янода — подробный мануал
-     ------------------------------------------------------------------ */
-
-  function ynRows(rows) {
-    var host = el('div', 'yn-rows');
-    rows.forEach(function (r) {
-      var row = el('div', 'yn-row');
-      row.appendChild(el('span', 'yn-row__label', r.label));
-      row.appendChild(el('span', 'yn-row__value', r.value));
-      host.appendChild(row);
-    });
-    return host;
-  }
-
-  function ynTable(table) {
-    var wrap = el('div', 'table-scroll');
-    var t = document.createElement('table');
-    t.className = 'table';
-
-    var thead = document.createElement('thead');
-    var trh = document.createElement('tr');
-    table.head.forEach(function (h) {
-      var th = document.createElement('th');
-      th.scope = 'col';
-      th.textContent = h;
-      trh.appendChild(th);
-    });
-    thead.appendChild(trh);
-    t.appendChild(thead);
-
-    var tbody = document.createElement('tbody');
-    table.rows.forEach(function (rowCells) {
-      var tr = document.createElement('tr');
-      rowCells.forEach(function (cell) { tr.appendChild(el('td', null, cell)); });
-      tbody.appendChild(tr);
-    });
-    t.appendChild(tbody);
-
-    wrap.appendChild(t);
-    return wrap;
-  }
-
-  function ynCard(section) {
-    var card = el('article', 'yn-card');
-    card.id = section.id;
-
-    card.appendChild(el('h3', 'yn-card__title', section.title));
-
-    if (section.image) {
-      var img = document.createElement('img');
-      img.className = 'yn-card__img';
-      img.src = 'assets/img/' + section.image + '.jpg';
-      img.alt = section.title;
-      img.loading = 'lazy';
-      card.appendChild(img);
-    }
-
-    if (section.lead) {
-      card.appendChild(el('p', 'yn-card__lead', section.lead));
-    }
-
-    if (section.rows) {
-      card.appendChild(ynRows(section.rows));
-    }
-
-    if (section.table) {
-      card.appendChild(ynTable(section.table));
-    }
-
-    if (section.items) {
-      var ul = el('ul', 'yn-card__items list');
-      section.items.forEach(function (it) { ul.appendChild(el('li', null, it)); });
-      card.appendChild(ul);
-    }
-
-    if (section.warn) {
-      card.appendChild(el('p', 'yn-warn', section.warn));
-    }
-
-    return card;
-  }
-
-  function initYanoda() {
-    if (typeof YANODA === 'undefined') { return; }
-
-    var listRoot = $('yanodaSections');
-    if (!listRoot) { return; }
-
-    var leadEl = $('yanodaLead');
-    if (leadEl) { leadEl.textContent = YANODA.lead; }
-
-    var noteEl = $('yanodaPhotoNote');
-    if (noteEl) { noteEl.textContent = YANODA.photoNote; }
-
-    var chipNav = $('yanodaChipNav');
-    if (chipNav) {
-      chipNav.innerHTML = '';
-      YANODA.sections.forEach(function (section) {
-        var chip = document.createElement('a');
-        chip.className = 'chip yn-chip';
-        chip.href = '#' + section.id;
-        chip.textContent = section.title;
-        chipNav.appendChild(chip);
-      });
-    }
-
-    listRoot.innerHTML = '';
-    YANODA.sections.forEach(function (section) {
-      listRoot.appendChild(ynCard(section));
-    });
-
-    var sourcesRoot = $('yanodaSources');
-    if (sourcesRoot && YANODA.sources) {
-      sourcesRoot.innerHTML = '';
-      sourcesRoot.appendChild(el('h3', 'h3', 'Источники'));
-      var ul = el('ul', 'list');
-      YANODA.sources.forEach(function (s) {
-        var li = document.createElement('li');
-        var a = document.createElement('a');
-        a.href = s.url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = s.label;
-        li.appendChild(a);
-        ul.appendChild(li);
-      });
-      sourcesRoot.appendChild(ul);
-    }
-  }
-
-  /* ------------------------------------------------------------------
-     11. Топ мест
+     10. Топ мест
      ------------------------------------------------------------------ */
 
   /* Снимает выделение дня маршрута и подсвечивает одно место на карте —
@@ -1141,7 +1011,7 @@
   }
 
   /* ------------------------------------------------------------------
-     12. Подсветка активного раздела в шапке
+     11. Подсветка активного раздела в шапке
      ------------------------------------------------------------------ */
 
   /* Одна секция может быть адресована сразу двумя ссылками — из шапки
@@ -1192,7 +1062,6 @@
     initTop();
     initItinerary();
     initPlaces();
-    initYanoda();
     initDangers();
     initBudget();
     initCredits();
