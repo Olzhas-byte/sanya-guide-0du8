@@ -30,7 +30,8 @@
     minus:     '<circle cx="12" cy="12" r="8.6"/><path d="M8.4 12h7.2"/>',
     grid:      '<rect x="3.4" y="3.4" width="7.2" height="7.2" rx="1.8"/><rect x="13.4" y="3.4" width="7.2" height="7.2" rx="1.8"/><rect x="3.4" y="13.4" width="7.2" height="7.2" rx="1.8"/><rect x="13.4" y="13.4" width="7.2" height="7.2" rx="1.8"/>',
     expand:    '<path d="M8.5 3.4H5.4a2 2 0 0 0-2 2v3.1"/><path d="M15.5 3.4h3.1a2 2 0 0 1 2 2v3.1"/><path d="M8.5 20.6H5.4a2 2 0 0 1-2-2v-3.1"/><path d="M15.5 20.6h3.1a2 2 0 0 0 2-2v-3.1"/>',
-    reset:     '<path d="M3.2 12a8.8 8.8 0 1 0 2.9-6.5L3 8.2"/><path d="M3 3.4v4.8h4.8"/>'
+    reset:     '<path d="M3.2 12a8.8 8.8 0 1 0 2.9-6.5L3 8.2"/><path d="M3 3.4v4.8h4.8"/>',
+    arrow:     '<path d="M4.5 12h14"/><path d="m12.8 6.2 5.8 5.8-5.8 5.8"/>'
   };
 
   function svgMarkup(name, extraClass) {
@@ -280,6 +281,17 @@
         label.appendChild(span);
         box.appendChild(label);
         boxes.push(input);
+
+        /* Пункт про скриншоты фраз на китайском — ведёт в разговорник,
+           текст самого пункта (из data.js) не трогаем. */
+        if (item.id === 'c22') {
+          var phraseLink = document.createElement('a');
+          phraseLink.className = 'cklink';
+          phraseLink.href = 'phrases.html';
+          phraseLink.appendChild(iconEl('arrow'));
+          phraseLink.appendChild(document.createTextNode('Открыть разговорник'));
+          box.appendChild(phraseLink);
+        }
 
         input.addEventListener('change', function () {
           var cur = readChecklistState();

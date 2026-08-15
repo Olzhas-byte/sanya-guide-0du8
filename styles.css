@@ -1542,3 +1542,180 @@ strong, b { font-weight: 700; }
   .daytabs-scroll, .filters__row, .cards--three, .yn-chipnav { margin-left: -16px; margin-right: -16px; }
   .daytabs-scroll, .filters__row, .cards--three, .yn-chipnav { padding-left: 16px; padding-right: 16px; }
 }
+
+/* ============================================================
+   26. Разговорник
+   ============================================================ */
+
+.phrase-search { margin-bottom: .9rem; }
+
+.phrase-group {
+  min-width: 0;
+  scroll-margin-top: calc(var(--nav-h) + 92px);
+  margin-bottom: clamp(28px, 5vw, 44px);
+}
+.phrase-group:last-child { margin-bottom: 0; }
+.phrase-group__title {
+  font-size: clamp(1.04rem, 3.2vw, 1.2rem);
+  font-weight: 800;
+  margin: 0 0 .35rem;
+}
+.phrase-group__note {
+  color: var(--muted);
+  max-width: 65ch;
+  font-size: .86rem;
+  margin: 0 0 1.1rem;
+}
+
+.phrase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.phrase-card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  min-height: 44px;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--sh);
+  padding: 14px 14px 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.phrase-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.phrase-card:active { transform: scale(.98); }
+.phrase-card[hidden] { display: none; }
+.phrase-card__ru {
+  font-size: .74rem; font-weight: 700;
+  color: var(--muted);
+  margin-bottom: .3rem;
+  line-height: 1.35;
+}
+.phrase-card__zh {
+  font-size: clamp(1.28rem, 5.2vw, 1.55rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+.phrase-card__py {
+  font-size: .72rem;
+  color: var(--faint);
+  margin-top: .35rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   Полноэкранный просмотр одной фразы — «показать таксисту»
+   ------------------------------------------------------------ */
+
+.phrase-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(16px, 4vw, 30px);
+  padding: clamp(22px, 7vw, 56px);
+  background: var(--card);
+  cursor: pointer;
+}
+.phrase-overlay[hidden] { display: none; }
+:root[data-theme="dark"] .phrase-overlay { background: #05080f; }
+
+.phrase-overlay__close {
+  position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-firm);
+  background: var(--card-sunk);
+  color: var(--text);
+  cursor: pointer;
+}
+.phrase-overlay__close:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.phrase-overlay__close .ico { width: 20px; height: 20px; }
+
+.phrase-overlay__nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-firm);
+  background: var(--card-sunk);
+  color: var(--text);
+  cursor: pointer;
+}
+.phrase-overlay__nav:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.phrase-overlay__nav .ico { width: 22px; height: 22px; }
+.phrase-overlay__nav--prev { left: 10px; }
+.phrase-overlay__nav--next { right: 10px; }
+
+.phrase-overlay__content {
+  width: 100%;
+  max-width: 92vw;
+  max-height: 70vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(10px, 3vw, 22px);
+  text-align: center;
+}
+.phrase-overlay__ru {
+  margin: 0;
+  font-size: clamp(.95rem, 3vw, 1.25rem);
+  font-weight: 700;
+  color: var(--muted);
+  max-width: 100%;
+}
+.phrase-overlay__zh {
+  margin: 0;
+  font-size: clamp(1.8rem, 15vw, 6rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.18;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-all;
+}
+.phrase-overlay__py {
+  margin: 0;
+  font-size: clamp(.8rem, 2.4vw, 1rem);
+  color: var(--faint);
+  max-width: 100%;
+}
+.phrase-overlay__hint {
+  position: absolute; bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  left: 0; right: 0;
+  margin: 0; text-align: center;
+  font-size: .72rem; color: var(--faint);
+  pointer-events: none;
+}
+
+body.phrase-lock { overflow: hidden; }
+
+/* Ссылка на разговорник из пункта чек-листа про скриншоты фраз */
+.cklink {
+  display: flex; align-items: center; gap: .35rem;
+  margin: -.25rem 0 .55rem calc(19px + .7rem);
+  font-size: .78rem; font-weight: 700;
+  color: var(--accent); text-decoration: none;
+}
+.cklink:hover { color: var(--accent-hi); }
+.cklink .ico { width: 14px; height: 14px; }
+
+@media (min-width: 768px) {
+  .phrase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .phrase-overlay__nav { width: 54px; height: 54px; }
+}
+
+@media (min-width: 1024px) {
+  .phrase-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 380px) {
+  .phrase-grid { gap: 8px; }
+  .phrase-card { padding: 12px 12px 11px; }
+  .phrase-overlay__nav { width: 42px; height: 42px; }
+  .phrase-overlay__nav .ico { width: 19px; height: 19px; }
+}
